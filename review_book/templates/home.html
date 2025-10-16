@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock title %}
+
+{% block content %}
+<div class="reviews">
+  <h1 class="reviews-title">Список ваших отзывов:</h1>
+
+  {% for review in reviews %}
+    <div class="review-card">
+      <div class="review-card-hadder">
+        <h3 class="review-author">{{ review.author }}</h3>
+        <h2 class="review-title">{{ review.title }}</h2>
+      </div>
+      <div class="review-card-content">
+        <p class="review-description">{{ review.description }}</p>
+        <p class="review-date">{{ review.date }}</p>
+      </div>
+      <p class="review-rating">{{ review.rating }}</p>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="review-form-wrapper">
+  <h2 class="form-title">Добавить отзыв</h2>
+  <form method="post" class="review-form">
+    {% csrf_token %}
+    <label for="author">Автор:</label>
+    <input type="text" id="author" name="author" required>
+
+    <label for="title">Заголовок:</label>
+    <input type="text" id="title" name="title" required>
+
+    <label for="description">Текст отзыва:</label>
+    <textarea id="description" name="description" rows="4" required></textarea>
+
+    <label for="rating">Оценка:</label>
+    <select id="rating" name="rating" required>
+      <option value="5">5/5</option>
+      <option value="4">4/5</option>
+      <option value="3">3/5</option>
+      <option value="2">2/5</option>
+      <option value="1">1/5</option>
+    </select>
+
+    <button type="submit">Отправить</button>
+  </form>
+</div>
+{% endblock content %}
